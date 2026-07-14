@@ -7,3 +7,9 @@ class ShoppingCart:
         return len(self._artikel)
     def summe(self):
         return sum(preis for _, preis in self._artikel)
+    def entfernen(self, name):
+        for i, (n, _) in enumerate(self._artikel):
+            if n == name:
+                del self._artikel[i]
+                return
+        raise KeyError(f"Artikel '{name}' nicht im Warenkorb")
