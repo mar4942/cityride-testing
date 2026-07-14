@@ -8,6 +8,7 @@ class ShoppingCart:
     def summe(self):
         return sum(preis for _, preis in self._artikel)
     def entfernen(self, name):
+        # sucht den Artikel und entfernt ihn; wirft KeyError, wenn nicht vorhanden
         for i, (n, _) in enumerate(self._artikel):
             if n == name:
                 del self._artikel[i]
